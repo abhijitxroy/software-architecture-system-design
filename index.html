@@ -715,6 +715,32 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
 @media(max-width:680px){.engineering-middle,.engineering-bottom{grid-template-columns:1fr}.engineering-values{grid-template-columns:repeat(2,1fr);gap:7px}.engineering-values li+li{border:0}.engineering-domains{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:12px}.engineering-domains a::after{display:none}.engineering-journey ol{grid-template-columns:repeat(2,minmax(0,1fr))}.engineering-journey li:nth-child(even)::after{display:none}.engineering-ownership ul{grid-template-columns:1fr}}
 
 
+
+.fixed-table-scroll{max-width:100%;overflow-x:auto;margin:8px 0;color:var(--ink);border:1px solid var(--line);border-radius:7px}
+.fixed-table-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fixed-table-scroll table{width:100%;margin:0;border:0;border-collapse:separate;border-spacing:0;background:var(--paper);color:var(--ink);font:inherit}
+.fixed-table-scroll :is(th,td){padding:8px 10px;text-align:start;vertical-align:top;overflow-wrap:anywhere;border:0;border-bottom:1px solid var(--line)}
+.fixed-table-scroll th{background:var(--field,var(--soft));color:var(--ink);font-weight:700}
+.fixed-table-scroll tbody tr:nth-child(even) td{background:var(--soft)}
+.fixed-table-scroll tbody tr:last-child td{border-bottom:0}
+.engineering-repositories .fixed-table-scroll td{vertical-align:middle}
+.engineering-repositories .fixed-table-scroll th:first-child{width:25%}
+.engineering-repositories .fixed-table-scroll th:nth-child(2){width:18%}
+.engineering-repositories .fixed-table-scroll th:last-child{width:21%}
+.engineering-repositories .fixed-table-scroll td:first-child a{font-weight:700;text-decoration:none}
+.engineering-repositories .fixed-table-scroll td:first-child a:hover{text-decoration:underline}
+@media(max-width:650px){
+ .engineering-repositories .fixed-table-scroll{border:0;overflow:visible}
+ .engineering-repositories .fixed-table-scroll table,.engineering-repositories .fixed-table-scroll tbody{display:block}
+ .engineering-repositories .fixed-table-scroll thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+ .engineering-repositories .fixed-table-scroll tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid var(--line);border-radius:7px;margin-bottom:5px}
+ .engineering-repositories .fixed-table-scroll tbody td{border:0;padding:5px 8px;min-width:0}
+ .engineering-repositories .fixed-table-scroll td:is(:first-child,:last-child){grid-column:1/-1}
+ .engineering-repositories .fixed-table-scroll td:is(:nth-child(2),:nth-child(3))::before{display:block;font-size:.72rem;font-weight:700;color:var(--muted)}
+ .engineering-repositories .fixed-table-scroll td:nth-child(2)::before{content:"Focus"}
+ .engineering-repositories .fixed-table-scroll td:nth-child(3)::before{content:"Topics"}
+}
+
 </style></head><body><button type="button" class="skip-link" id="skipToContent">Skip to content</button><div class="app"><aside class="sidebar" id="sidebar"><div class="brand"><h1>System Design & Architecture</h1></div><div class="nav-label">Library</div><a class="nav-item active" data-view="home" id="homeNav" href="#home"><svg class="sidebar-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z"/></svg><span>Home</span></a><div id="mainNav"></div></aside><div class="nav-scrim" id="navScrim" hidden></div><main class="main" id="main-content" tabindex="-1"><header class="topbar"><button class="mobile-menu" id="mobileMenu" type="button" aria-label="Navigation menu" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb" id="breadcrumb">System Design & Architecture / Overview</div><div class="site-controls"><button type="button" class="icon-control quick-guide-trigger" id="quickGuideButton" aria-label="Quick tour" title="Quick tour" aria-haspopup="dialog" aria-controls="quickGuideDialog" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6m-5 3h4m-2-18a6 6 0 0 0-4 10.5c.7.6 1 1.3 1 2.5h6c0-1.2.3-1.9 1-2.5A6 6 0 0 0 12 3Z"/></svg></button><div class="settings">
 <button class="icon-control" type="button" id="settingsToggle" aria-label="Settings" title="Settings" aria-controls="settingsPanel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 3-.5 2.2-1.4.8-2.2-.7-2 3.4 1.7 1.5v1.6L4 13.3l2 3.4 2.2-.7 1.4.8.4 2.2h4l.5-2.2 1.4-.8 2.2.7 2-3.4-1.7-1.5v-1.6L20 8.7l-2-3.4-2.2.7-1.4-.8-.4-2.2z"/><circle cx="12" cy="11" r="2.5"/></svg></button>
 <nav class="appearance-panel settings-panel" id="settingsPanel" aria-label="Personal tools" hidden><h2>Tools</h2>
@@ -743,10 +769,7 @@ html[data-content-width="wide"] .reader-navigation{max-width:1440px}
 <p class="appearance-hint" id="appearanceSaveStatus" role="status">Saved in this browser.</p>
 <div class="appearance-import"><button type="button" id="importTheme">Import theme (.json)</button><button type="button" id="themeTemplate">Template</button><input type="file" id="themeFile" accept=".json,application/json" hidden></div>
 <p class="appearance-hint" id="appearanceImportStatus" role="status"></p>
-</dialog></div></div></header><div class="content"><div class="top-search" role="search" aria-label="System Design & Architecture"><div class="search-line"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearch" type="search" aria-label="Search System Design & Architecture" aria-controls="searchResults" placeholder="Search System Design & Architecture…" autocomplete="off"><button class="icon-control search-clear" id="clearSearch" type="button" aria-label="Clear search" title="Clear search" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="search-results" id="searchResults" aria-label="Search results" role="region"></div><span class="sr-only" id="searchStatus" role="status"></span></div><div class="foundation-reset-strip" id="foundationTableResets" aria-label="Page controls">
- <button type="button" data-page-reset="filters" title="Clear search and filters on this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 1-3.6-6.7M20 4v7h-7"/></svg>Reset filters</button>
- <button type="button" data-page-reset="view" title="Restore all table layouts on this page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="1.5"/><path d="M4 9h16m-9 0v10"/></svg>Reset view</button>
-</div><span id="pageResetStatus" class="sr-only" role="status"></span><section class="foundation-guide" id="quickGuideDialog" role="dialog" aria-label="Foundation quick tour" hidden>
+</dialog></div></div></header><div class="content"><div class="top-search" role="search" aria-label="System Design & Architecture"><div class="search-line"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="globalSearch" type="search" aria-label="Search System Design & Architecture" aria-controls="searchResults" placeholder="Search System Design & Architecture…" autocomplete="off"><button class="icon-control search-clear" id="clearSearch" type="button" aria-label="Clear search" title="Clear search" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><div class="search-results" id="searchResults" aria-label="Search results" role="region"></div><span class="sr-only" id="searchStatus" role="status"></span></div><section class="foundation-guide" id="quickGuideDialog" role="dialog" aria-label="Foundation quick tour" hidden>
  <header><button type="button" id="quickGuideMove" aria-label="Move tour panel" title="Drag to move. Arrow keys move the panel and Home resets its position.">⠿</button><span id="quickGuideProgress"></span><button type="button" id="quickGuideClose" aria-label="Close tour" title="Close tour">×</button></header>
  <div role="status"><h3 id="quickGuideTitle"></h3><p id="quickGuideText"></p></div>
  <div class="guide-controls" role="group" aria-label="Tour controls">
@@ -1809,7 +1832,7 @@ function home(historyEntry=true){
  $("content").innerHTML='<div class="engineering-dashboard"><section class="engineering-hero" aria-labelledby="engineering-title"><div class="engineering-hero-main"><div class="engineering-identity"><div><h1 id="engineering-title">'+esc(engineeringSite.title)+'</h1><p class="engineering-tagline">'+esc(engineeringSite.goal)+'</p><p>'+esc(engineeringSite.topics)+'</p><div class="info-pills">'+onward+github+'</div></div></div><div class="engineering-metrics"><div><strong>'+sections.length+'</strong>Topic areas</div><div><strong>'+docs.length+'</strong>Readable entries</div></div></div></section>'+
  '<section class="engineering-journey"><h2>Learning Journey</h2><ol>'+sections.map((area,index)=>'<li data-domain-tone="'+["green","gold","orange","blue","violet","cyan","pink"][index%7]+'"><a href="'+routeFor("area",area.id)+'"><span class="engineering-step">'+(index+1)+'</span><strong>'+esc(area.title)+'</strong></a></li>').join("")+'</ol></section>'+
  '<section class="engineering-panel"><h2>Topics Overview</h2><div class="engineering-panel-body"><table id="engineering-topics"><thead><tr><th scope="col">#</th><th scope="col">Topic area</th><th scope="col">Entries</th><th scope="col">Subsections</th></tr></thead><tbody>'+rows+'</tbody></table></div></section></div>';
- FoundationTables.mount($("engineering-topics"),{key:engineeringSite.slug+":topics",caption:"Topic areas",exportName:engineeringSite.slug+"-topics",initialWidths:[60,240,105,125]});
+ wrapReferenceTables();
 }
 
 const topicShapes={
@@ -1941,7 +1964,7 @@ function listView(section,folder="",historyEntry=true){
  ${entries.length||intro||topics.length||guides.length?"":`<div class="empty">This topic is planned. <a class="info-pill" data-tone="orange" href="${folderLink(path)}" target="_blank" rel="noopener noreferrer">Browse its files on GitHub ↗</a></div>`}
  <div class="empty" id="moduleEmpty" role="status" hidden>No matching topics or entries in this area.</div></div>`;
  $("moduleFilter").oninput=event=>visibleFilters(event.currentTarget,query=>filterAreaTopics(path,query));
- enhanceTables();
+ wrapReferenceTables();
 }
 const booksLibraryPdfPaths={
  "Atomic Habits": "growth/Atomic Habits.pdf",
@@ -2321,10 +2344,18 @@ function readerNavigation(doc){
  <a class="reader-nav-link" href="${back}">${readerArrow("left")}Back to ${esc(doc.sectionTitle)}</a>
  ${previous||next?`<div class="reader-nav-steps">${previousLink}${nextLink}</div>`:""}</nav>`;
 }
-function openDoc(id,historyEntry=true){let d=docs[id];if(!d)return;rememberRoute('entry',d.path,historyEntry);currentDoc=d;currentSection=d.section;currentFolder=d.folder;$('breadcrumb').textContent='System Design & Architecture / '+d.sectionTitle+' / '+d.title;setActive();$('content').innerHTML=`${readerNavigation(d)}<article class="reader"><header class="reader-top"><div class="info-pills">${pill(d.sectionTitle)}${d.kind?pill(d.kind,kindColors[d.kind]):""}</div><h1>${esc(d.title)}</h1><div class="reader-source"><a class="info-pill" data-tone="violet" href="${sourceLink(d.path)}" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>${favoriteButton(d)}</div></header><div class="reader-body">${markdown(d.content,d)}</div></article>`;enhanceTables();window.scrollTo(0,0);}
-function enhanceTables(){
- const root=document.querySelector("#content");
- if(root)FoundationTables.enhance(root,location.pathname+location.hash);
+function openDoc(id,historyEntry=true){let d=docs[id];if(!d)return;rememberRoute('entry',d.path,historyEntry);currentDoc=d;currentSection=d.section;currentFolder=d.folder;$('breadcrumb').textContent='System Design & Architecture / '+d.sectionTitle+' / '+d.title;setActive();$('content').innerHTML=`${readerNavigation(d)}<article class="reader"><header class="reader-top"><div class="info-pills">${pill(d.sectionTitle)}${d.kind?pill(d.kind,kindColors[d.kind]):""}</div><h1>${esc(d.title)}</h1><div class="reader-source"><a class="info-pill" data-tone="violet" href="${sourceLink(d.path)}" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a>${favoriteButton(d)}</div></header><div class="reader-body">${markdown(d.content,d)}</div></article>`;wrapReferenceTables();window.scrollTo(0,0);}
+function wrapReferenceTables(){
+ for(const table of document.querySelectorAll("#content table")){
+  if(table.closest(".fixed-table-scroll,.ft-wrap"))continue;
+  const frame=document.createElement("div");
+  frame.className="fixed-table-scroll";
+  frame.tabIndex=0;
+  frame.setAttribute("role","region");
+  frame.setAttribute("aria-label",table.caption?.textContent.trim()||table.tHead?.rows[0]?.cells[0]?.textContent.trim()||"Reference table");
+  table.before(frame);
+  frame.append(table);
+ }
 }
 const searchPageSize=30;
 const searchTypes=[
@@ -3334,12 +3365,6 @@ const guideJump=$("quickGuideJump");
 const guideSteps=[
  ["Browse the Library","Expand a branch in the sidebar to open a topic or subsection.","#mainNav"],
  ["Search System Design & Architecture","Search for titles, topics and content. Use Ctrl or Command + K to focus the search field.","#globalSearch"],
- ["Choose table filters","Open Filters to decide which fields appear above the table.",'[data-ft-panel="filters"]',"filters",true],
- ["Apply a search","Search across the table, then choose Apply filters. Try a term from the displayed columns.",".ft-filter-toolbar","search",true],
- ["Arrange columns","Open Columns to show, hide or pin columns. Unlock the table to move or resize columns in its header.",'[data-ft-panel="columns"]',"columns",true],
- ["Show more rows","Choose 10, 20, 30, 50 or 100 rows per page. The page expands to show the selected rows.",".ft-page-size","size",true],
- ["Export a table","Export matching rows across every page in PDF, HTML, CSV, JSON or Markdown.",'[data-ft-panel="export"]',"export",true],
- ["Reset the table","Reset filters clears the current search and filters. Reset view restores column layout and page size.","#foundationTableResets",null,true],
  ["Save a section","Open the three-dot menu beside a Library section to favorite, copy or export it.","#mainNav .library-overflow"],
  ["Open personal tools","Settings opens Favorites, To-do, My Diary and Usage.","#settingsToggle","settings"],
  ["Change the appearance","Open Appearance to choose a theme, change typography or adjust the glass effect.","#themeToggle"]
@@ -3493,18 +3518,6 @@ document.addEventListener("click",event=>{
  if(!guideDialog.hidden&&event.target.closest("a[href^='#']"))closeGuide(false);
 },true);
 window.addEventListener("hashchange",()=>closeGuide(false));
-$("foundationTableResets").onclick=event=>{
- const mode=event.target.closest("[data-page-reset]")?.dataset.pageReset;
- if(!mode)return;
- if(mode==="filters"){
-  dismissResults(true);
-  const area=$("moduleFilter");
-  if(area){area.value="";area.dispatchEvent(new Event("input"));}
- }
- const tables=FoundationTables.reset($("content"),mode);
- $("pageResetStatus").textContent=mode==="filters"?"Filters reset.":
-  tables?"Table view reset.":"No table layout on this page.";
-};
 
 renderNav();
 renderRoute();
